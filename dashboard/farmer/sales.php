@@ -34,24 +34,30 @@ render_header('Sales Stats', [
 <div class="card" style="margin-top:14px;">
     <h3>Recent Orders</h3>
     <table class="table">
-        <tr><th>Crop</th><th>Qty</th><th>Total</th><th>Status</th><th>Date</th></tr>
+        <tr>
+            <th>Crop</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
         <?php while($o = $orders->fetch_assoc()): ?>
-            <tr>
-                <td><?php echo e($o['crop_name']); ?></td>
-                <td><?php echo e($o['quantity']); ?></td>
-                <td>$<?php echo number_format($o['total_price'],2); ?></td>
-                <td><span class="badge status <?php echo e($o['status']); ?>"><?php echo e($o['status']); ?></span></td>
-                <td><?php echo e($o['created_at']); ?></td>
-            </tr>
+        <tr>
+            <td><?php echo e($o['crop_name']); ?></td>
+            <td><?php echo e($o['quantity']); ?></td>
+            <td>$<?php echo number_format($o['total_price'],2); ?></td>
+            <td><span class="badge status <?php echo e($o['status']); ?>"><?php echo e($o['status']); ?></span></td>
+            <td><?php echo e($o['created_at']); ?></td>
+        </tr>
         <?php endwhile; ?>
     </table>
 </div>
 
 <script>
-    renderBarChart('farmerRevenue', {
-        labels: <?php echo json_encode($months ?: ['Jan']); ?>,
-        values: <?php echo json_encode($totals ?: [0]); ?>
-    });
+renderBarChart('farmerRevenue', {
+    labels: <?php echo json_encode($months ?: ['Jan']); ?>,
+    values: <?php echo json_encode($totals ?: [0]); ?>
+});
 </script>
 
 <?php render_footer(); ?>

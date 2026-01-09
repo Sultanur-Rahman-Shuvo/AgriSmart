@@ -127,6 +127,20 @@ CREATE TABLE IF NOT EXISTS notifications (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
+-- ACTIVITY LOGS FOR ADMIN MONITORING
+CREATE TABLE IF NOT EXISTS activity_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    user_name VARCHAR(120) NOT NULL,
+    user_role VARCHAR(50) NOT NULL,
+    action VARCHAR(255) NOT NULL,
+    module VARCHAR(100) NOT NULL,
+    description TEXT NULL,
+    ip_address VARCHAR(50) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
 -- DEMO DATA FOR UNIVERSITY PROJECT
 -- Admin Password: admin | Other Users Password: 123
 INSERT INTO users (name,email,password,role,phone,address,status) VALUES

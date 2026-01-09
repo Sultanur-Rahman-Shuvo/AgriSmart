@@ -54,11 +54,17 @@ render_header('Issue Details', [
 <div class="card">
     <h3><?php echo e($issue['title']); ?></h3>
     <p>Farmer: <?php echo e($issue['farmer_name']); ?> | Crop: <?php echo e($issue['crop_name'] ?: 'N/A'); ?></p>
-    <p>Status: <span class="badge status <?php echo e($issue['status']); ?>"><?php echo e($issue['status']); ?></span></p>
+    <p>Status: <span class="badge status <?php echo e($issue['status']); ?>"><?php echo e($issue['status']); ?></span>
+    </p>
     <p><?php echo nl2br(e($issue['description'])); ?></p>
     <?php if($issue['photo']): ?>
-        <img src="<?php echo $basePath; ?>/uploads/<?php echo e($issue['photo']); ?>" style="max-width:240px;">
+    <img src="<?php echo $basePath; ?>/uploads/<?php echo e($issue['photo']); ?>" style="max-width:240px;">
     <?php endif; ?>
+    <div style="margin-top:16px;">
+        <a class="btn secondary"
+            href="<?php echo $basePath; ?>/dashboard/expert/farmer_details.php?id=<?php echo $issue['farmer_id']; ?>">View
+            Farmer Details</a>
+    </div>
 </div>
 
 <div class="card" style="margin-top:14px;">
@@ -68,18 +74,18 @@ render_header('Issue Details', [
         <button class="btn" name="submit_solution">Submit Solution</button>
     </form>
     <?php if($issue['status'] !== 'closed'): ?>
-        <form method="POST" style="margin-top:10px;">
-            <button class="btn secondary" name="close_issue">Mark as Closed</button>
-        </form>
+    <form method="POST" style="margin-top:10px;">
+        <button class="btn secondary" name="close_issue">Mark as Closed</button>
+    </form>
     <?php endif; ?>
 </div>
 
 <div class="card" style="margin-top:14px;">
     <h4>Existing Solutions</h4>
     <?php while($s = $sol->fetch_assoc()): ?>
-        <p><strong><?php echo e($s['expert_name']); ?></strong> (<?php echo e($s['created_at']); ?>)</p>
-        <p><?php echo nl2br(e($s['solution_text'])); ?></p>
-        <hr>
+    <p><strong><?php echo e($s['expert_name']); ?></strong> (<?php echo e($s['created_at']); ?>)</p>
+    <p><?php echo nl2br(e($s['solution_text'])); ?></p>
+    <hr>
     <?php endwhile; ?>
 </div>
 

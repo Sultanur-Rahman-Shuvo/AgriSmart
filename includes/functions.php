@@ -5,6 +5,28 @@ function e($str){
     return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+function log_activity($action, $module, $description = null, $user_id = null, $user_name = null, $user_role = null){
+    global $conn;
+    
+    if(!$user_id && isset($_SESSION['user_id'])){
+        $user_id = $_SESSION['user_id'];
+    }
+    if(!$user_name && isset($_SESSION['name'])){
+        $user_name = $_SESSION['name'];
+    }
+    if(!$user_role && isset($_SESSION['role'])){
+        $user_role = $_SESSION['role'];
+    }
+    
+    $ip_address = $_SERVER['REMOTE_ADDR'] ?? 'Unknown';
+    
+    $stmt = $conn->prepare("INSERT INTO activity_logs (user_id, user_name, user_role, action, module, description, ip_address) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    // 7 parameters: i (user_id) + 6 strings
+    $stmt->bind_param('issssss', $user_id, $user_name, $user_role, $action, $module, $description, $ip_address);
+    $stmt->execute();
+    $stmt->close();
+}
+
 function redirect_by_role($role){
     global $basePath;
     if($role === 'admin') header("Location: {$basePath}/dashboard/admin/");

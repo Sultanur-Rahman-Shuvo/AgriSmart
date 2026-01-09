@@ -21,8 +21,11 @@ while($row = $salesQ->fetch_assoc()){
 }
 
 render_header('Admin Dashboard', [
+    ['label'=>'All Users','href'=>$basePath.'/dashboard/admin/all_users.php'],
     ['label'=>'Approvals','href'=>$basePath.'/dashboard/admin/pending_users.php'],
+    ['label'=>'Guides','href'=>$basePath.'/dashboard/admin/guides.php'],
     ['label'=>'Reports','href'=>'#report'],
+    ['label'=>'Activity Logs','href'=>$basePath.'/dashboard/admin/activity_logs.php'],
     ['label'=>'Profile','href'=>$basePath.'/dashboard/admin/profile.php']
 ]);
 ?>

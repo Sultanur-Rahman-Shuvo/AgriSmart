@@ -13,6 +13,7 @@ render_header('Farmer Dashboard', [
     ['label'=>'Add Crop','href'=>$basePath.'/dashboard/farmer/add_crop.php'],
     ['label'=>'Daily Log','href'=>$basePath.'/dashboard/farmer/daily_log.php'],
     ['label'=>'Sales','href'=>$basePath.'/dashboard/farmer/sales.php'],
+    ['label'=>'Guides','href'=>$basePath.'/dashboard/farmer/guides.php'],
     ['label'=>'Profile','href'=>$basePath.'/dashboard/farmer/profile.php']
 ]);
 ?>

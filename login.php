@@ -40,11 +40,16 @@ if(isset($_POST['login'])){
             $_SESSION['name'] = $name;
             $_SESSION['role'] = $role;
 
+            // Log activity
+            log_activity('Login', 'Authentication', "User {$name} ({$role}) logged in", $id, $name, $role);
+
             redirect_by_role($role);
         }
         else{
             $msg = "Invalid password.";
             $error = true;
+            // Log failed login attempt
+            log_activity('Failed Login', 'Authentication', "Failed login attempt for email: {$email}");
         }
     } else{
         $msg = "Account not found.";

@@ -1,6 +1,12 @@
 <?php
 session_start();
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/config.php';
+
+// Log logout activity
+if(isset($_SESSION['user_id'])){
+    log_activity('Logout', 'Authentication', "User logged out", $_SESSION['user_id'], $_SESSION['name'], $_SESSION['role']);
+}
 
 // Clear all session variables
 $_SESSION = array();
