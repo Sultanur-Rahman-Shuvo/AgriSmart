@@ -8,6 +8,7 @@ $issues = $conn->query("SELECT issues.id, issues.title, issues.status, issues.cr
 
 render_header('Expert Dashboard', [
     ['label'=>'Issues','href'=>$basePath.'/dashboard/expert/'],
+    ['label'=>'Chat','href'=>$basePath.'/dashboard/expert/chat.php'],
     ['label'=>'Guides','href'=>$basePath.'/dashboard/expert/guides.php'],
     ['label'=>'Profile','href'=>$basePath.'/dashboard/expert/profile.php']
 ]);

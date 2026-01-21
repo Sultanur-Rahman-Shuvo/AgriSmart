@@ -45,7 +45,10 @@ render_header('Admin Dashboard', [
 <div id="report" class="card" style="margin-top:18px;">
     <div class="flex between">
         <h3>Sales by Month</h3>
-        <a class="btn secondary" href="pending_users.php">Review Approvals</a>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <a class="btn secondary" href="pending_users.php">Review Approvals</a>
+            <button id="refreshChart" type="button" class="btn secondary">Refresh Chart</button>
+        </div>
     </div>
     <canvas id="salesChart" width="900" height="280"></canvas>
 </div>
@@ -61,9 +64,24 @@ render_header('Admin Dashboard', [
 </div>
 
 <script>
-renderBarChart('salesChart', {
-    labels: <?php echo json_encode($months ?: ['Jan']); ?>,
-    values: <?php echo json_encode($totals ?: [0]); ?>
+// Fetch latest sales data and render chart; allows manual refresh
+window.addEventListener('load', function(){
+    var basePath = '<?php echo $basePath; ?>';
+    function updateChart(){
+        fetch(basePath + '/api/sales_data.php')
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+                renderBarChart('salesChart', { labels: d.labels, values: d.values });
+            })
+            .catch(function(){ /* ignore */ });
+    }
+
+    updateChart();
+    var btn = document.getElementById('refreshChart');
+    if(btn){ btn.addEventListener('click', updateChart); }
+
+    // Optional: auto-refresh every 15s to reflect new orders
+    setInterval(updateChart, 15000);
 });
 </script>
 

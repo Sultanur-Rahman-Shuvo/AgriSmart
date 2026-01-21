@@ -60,6 +60,7 @@ render_header('User Details', [
         <p><strong>Email:</strong> <?php echo e($user['email']); ?></p>
         <p><strong>Phone:</strong> <?php echo e($user['phone'] ?: 'N/A'); ?></p>
         <p><strong>Address:</strong> <?php echo e($user['address'] ?: 'N/A'); ?></p>
+        <p><strong>NID Number:</strong> <code><?php echo e($user['nid_number'] ?: 'N/A'); ?></code></p>
     </div>
 
     <div class="card">
@@ -68,6 +69,24 @@ render_header('User Details', [
         <p><strong>Status:</strong> <span class="badge status <?php echo e($user['status']); ?>"><?php echo ucfirst($user['status']); ?></span></p>
         <p><strong>Joined:</strong> <?php echo date('M d, Y H:i', strtotime($user['created_at'])); ?></p>
         <p><strong>User ID:</strong> <?php echo $user['id']; ?></p>
+        
+        <?php if($user['role'] == 'expert'): ?>
+            <hr style="margin:16px 0;border:none;border-top:1px solid #e0e0e0;">
+            <h4>Expert Credentials</h4>
+            <p><strong>Degree:</strong> <?php echo e($user['degree'] ?: 'Not provided'); ?></p>
+            <?php if($user['certificate_file']): ?>
+                <p><strong>Certificate:</strong> 
+                    <a href="<?php echo $basePath; ?>/uploads/<?php echo e($user['certificate_file']); ?>" 
+                       target="_blank" 
+                       class="btn" 
+                       style="display:inline-block;padding:6px 12px;font-size:14px;margin-top:4px;">
+                        📄 View Certificate
+                    </a>
+                </p>
+            <?php else: ?>
+                <p><strong>Certificate:</strong> <span style="color:#999;">Not uploaded</span></p>
+            <?php endif; ?>
+        <?php endif; ?>
         
         <?php if($user['status'] == 'pending'): ?>
             <div style="margin-top:16px;display:flex;gap:10px;">

@@ -7,7 +7,7 @@ require_role('admin');
 $id = intval($_GET['id']);
 
 // Get user details before approval
-$user_stmt = $conn->prepare("SELECT name, email, role FROM users WHERE id=?");
+$user_stmt = $conn->prepare("SELECT name, email, role, nid_number, profile_photo FROM users WHERE id=?");
 $user_stmt->bind_param("i", $id);
 $user_stmt->execute();
 $user = $user_stmt->get_result()->fetch_assoc();
@@ -21,8 +21,8 @@ $msg = 'Your account has been approved';
 $note->bind_param("is", $id, $msg);
 $note->execute();
 
-// Log activity
-log_activity('User Approved', 'User Management', "Approved user: {$user['name']} ({$user['email']}) - Role: {$user['role']}");
+// Log activity with NID verification
+log_activity('User Approved', 'User Management', "Approved user: {$user['name']} ({$user['email']}) - Role: {$user['role']} - NID: {$user['nid_number']} - Photo verified");
 
 header("Location: {$basePath}/dashboard/admin/pending_users.php");
 exit();

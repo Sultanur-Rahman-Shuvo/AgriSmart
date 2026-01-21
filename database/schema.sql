@@ -11,7 +11,10 @@ CREATE TABLE IF NOT EXISTS users (
     role ENUM('admin','farmer','expert','buyer') NOT NULL,
     phone VARCHAR(20) NULL,
     address VARCHAR(200) NULL,
+    nid_number VARCHAR(50) NULL,
     profile_photo VARCHAR(255) DEFAULT NULL,
+    degree VARCHAR(100) NULL,
+    certificate_file VARCHAR(255) NULL,
     status ENUM('pending','approved','rejected') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -182,6 +185,48 @@ INSERT INTO orders (buyer_id,crop_id,quantity,total_price,status) VALUES
 (4,1,50,1250.00,'pending'),
 (4,2,30,255.00,'shipped');
 
+-- Demo historical orders across months for chart visualization
+INSERT INTO orders (buyer_id,crop_id,quantity,total_price,status,created_at) VALUES
+(4,1,20,500.00,'delivered', DATE_SUB(NOW(), INTERVAL 11 MONTH)),
+(4,2,15,127.50,'delivered', DATE_SUB(NOW(), INTERVAL 10 MONTH)),
+(4,3,10,120.00,'delivered', DATE_SUB(NOW(), INTERVAL 9 MONTH)),
+(4,1,25,625.00,'delivered', DATE_SUB(NOW(), INTERVAL 8 MONTH)),
+(4,2,18,153.00,'delivered', DATE_SUB(NOW(), INTERVAL 7 MONTH)),
+(4,3,12,144.00,'delivered', DATE_SUB(NOW(), INTERVAL 6 MONTH)),
+(4,1,30,750.00,'delivered', DATE_SUB(NOW(), INTERVAL 5 MONTH)),
+(4,2,22,187.00,'delivered', DATE_SUB(NOW(), INTERVAL 4 MONTH)),
+(4,3,16,192.00,'delivered', DATE_SUB(NOW(), INTERVAL 3 MONTH)),
+(4,1,28,700.00,'delivered', DATE_SUB(NOW(), INTERVAL 2 MONTH)),
+(4,2,24,204.00,'delivered', DATE_SUB(NOW(), INTERVAL 1 MONTH)),
+(4,3,14,168.00,'delivered', NOW());
+
 INSERT INTO notifications (user_id,message,type,is_read) VALUES
 (1,'System initialized successfully','system',0),
 (2,'Your crop listing was approved','system',1);
+
+-- CHAT MESSAGES between Farmer and Expert
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    receiver_id INT NOT NULL,
+    message TEXT NOT NULL,
+    is_read TINYINT DEFAULT 0,
+    edited_at TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+    FOREIGN KEY (receiver_id) REFERENCES users(id),
+    INDEX (sender_id),
+    INDEX (receiver_id),
+    INDEX (created_at)
+);
+
+-- Demo chat messages between John Farmer (id=2) and Sarah Expert (id=3)
+INSERT INTO chat_messages (sender_id, receiver_id, message, is_read, created_at) VALUES
+(2,3,'Hello! I need advice on rice irrigation.',1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(3,2,'Sure, what is your current watering schedule?',1, DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 2 HOUR)),
+(2,3,'We water every 4 days, early morning.',1, DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 3 HOUR)),
+(3,2,'Increase to every 3 days during heat waves.',1, DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 5 HOUR)),
+(2,3,'Got it. Any pest management tips?',1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(3,2,'Use neem oil spray weekly; monitor leaf discoloration.',1, DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 1 HOUR)),
+(2,3,'Thanks! I will start this week.',1, DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 2 HOUR)),
+(3,2,'You are welcome. Share results next week.',0, DATE_SUB(NOW(), INTERVAL 1 DAY));
