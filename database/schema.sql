@@ -113,8 +113,11 @@ CREATE TABLE IF NOT EXISTS orders (
     crop_id INT NOT NULL,
     quantity INT NOT NULL,
     total_price DECIMAL(10,2) NOT NULL,
-    status ENUM('pending','shipped','delivered') DEFAULT 'pending',
+    status ENUM('pending','shipped','delivered','received','cancelled') DEFAULT 'pending',
+    tracking_note TEXT NULL,
+    buyer_feedback TEXT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NULL,
     FOREIGN KEY (buyer_id) REFERENCES users(id),
     FOREIGN KEY (crop_id) REFERENCES crops(id)
 );
@@ -185,20 +188,20 @@ INSERT INTO orders (buyer_id,crop_id,quantity,total_price,status) VALUES
 (4,1,50,1250.00,'pending'),
 (4,2,30,255.00,'shipped');
 
--- Demo historical orders across months for chart visualization
-INSERT INTO orders (buyer_id,crop_id,quantity,total_price,status,created_at) VALUES
-(4,1,20,500.00,'delivered', DATE_SUB(NOW(), INTERVAL 11 MONTH)),
-(4,2,15,127.50,'delivered', DATE_SUB(NOW(), INTERVAL 10 MONTH)),
-(4,3,10,120.00,'delivered', DATE_SUB(NOW(), INTERVAL 9 MONTH)),
-(4,1,25,625.00,'delivered', DATE_SUB(NOW(), INTERVAL 8 MONTH)),
-(4,2,18,153.00,'delivered', DATE_SUB(NOW(), INTERVAL 7 MONTH)),
-(4,3,12,144.00,'delivered', DATE_SUB(NOW(), INTERVAL 6 MONTH)),
-(4,1,30,750.00,'delivered', DATE_SUB(NOW(), INTERVAL 5 MONTH)),
-(4,2,22,187.00,'delivered', DATE_SUB(NOW(), INTERVAL 4 MONTH)),
-(4,3,16,192.00,'delivered', DATE_SUB(NOW(), INTERVAL 3 MONTH)),
-(4,1,28,700.00,'delivered', DATE_SUB(NOW(), INTERVAL 2 MONTH)),
-(4,2,24,204.00,'delivered', DATE_SUB(NOW(), INTERVAL 1 MONTH)),
-(4,3,14,168.00,'delivered', NOW());
+-- Demo historical orders across months for chart visualization (completed orders)
+INSERT INTO orders (buyer_id,crop_id,quantity,total_price,status,tracking_note,buyer_feedback,created_at,updated_at) VALUES
+(4,1,20,500.00,'received','Delivered via FedEx - Tracking: FDX123456','Good quality rice, well packaged!', DATE_SUB(NOW(), INTERVAL 11 MONTH), DATE_SUB(NOW(), INTERVAL 11 MONTH)),
+(4,2,15,127.50,'received','Local courier delivery','Fresh tomatoes, excellent condition', DATE_SUB(NOW(), INTERVAL 10 MONTH), DATE_SUB(NOW(), INTERVAL 10 MONTH)),
+(4,3,10,120.00,'received','Express delivery - DHL','Sweet and fresh mangoes', DATE_SUB(NOW(), INTERVAL 9 MONTH), DATE_SUB(NOW(), INTERVAL 9 MONTH)),
+(4,1,25,625.00,'received','Standard shipping','Perfect quality', DATE_SUB(NOW(), INTERVAL 8 MONTH), DATE_SUB(NOW(), INTERVAL 8 MONTH)),
+(4,2,18,153.00,'received','Same day delivery','Very satisfied', DATE_SUB(NOW(), INTERVAL 7 MONTH), DATE_SUB(NOW(), INTERVAL 7 MONTH)),
+(4,3,12,144.00,'received','UPS Ground','Great product', DATE_SUB(NOW(), INTERVAL 6 MONTH), DATE_SUB(NOW(), INTERVAL 6 MONTH)),
+(4,1,30,750.00,'received','Priority shipping','Excellent service', DATE_SUB(NOW(), INTERVAL 5 MONTH), DATE_SUB(NOW(), INTERVAL 5 MONTH)),
+(4,2,22,187.00,'received','Local pickup','Fresh and tasty', DATE_SUB(NOW(), INTERVAL 4 MONTH), DATE_SUB(NOW(), INTERVAL 4 MONTH)),
+(4,3,16,192.00,'received','USPS delivery','Highly recommend', DATE_SUB(NOW(), INTERVAL 3 MONTH), DATE_SUB(NOW(), INTERVAL 3 MONTH)),
+(4,1,28,700.00,'received','FedEx Express','Best quality', DATE_SUB(NOW(), INTERVAL 2 MONTH), DATE_SUB(NOW(), INTERVAL 2 MONTH)),
+(4,2,24,204.00,'received','Next day delivery','Perfect tomatoes', DATE_SUB(NOW(), INTERVAL 1 MONTH), DATE_SUB(NOW(), INTERVAL 1 MONTH)),
+(4,3,14,168.00,'received','Standard courier','Delicious mangoes', NOW(), NOW());
 
 INSERT INTO notifications (user_id,message,type,is_read) VALUES
 (1,'System initialized successfully','system',0),

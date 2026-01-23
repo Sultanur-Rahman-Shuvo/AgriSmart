@@ -117,7 +117,7 @@ if(isset($_POST['register'])){
     }
 }
 
-render_header('Register');
+render_header('Register', [], false);
 ?>
 
 <div class="card" style="max-width:520px;margin:0 auto;">

@@ -86,7 +86,7 @@ render_header('Sales Stats', [
                         <button class="btn" name="advance">Mark Delivered</button>
                     </form>
                 <?php elseif($o['status'] == 'received'): ?>
-                    <span style="color:#27ae60;font-weight:bold;">✓ Buyer Confirmed</span>
+                    <span style="color:#27ae60;font-weight:bold;">Buyer Confirmed</span>
                 <?php else: ?>
                     —
                 <?php endif; ?>

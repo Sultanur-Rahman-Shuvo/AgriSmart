@@ -1,5 +1,6 @@
 <?php
 $basePath = "/Agriculture%20&%20Smart%20Farming%20Management%20System";
+$renderMinimalLayout = false;
 
 function e($str){
     return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
@@ -37,44 +38,95 @@ function redirect_by_role($role){
     exit();
 }
 
-function render_header($title, $navLinks = []){
-    global $basePath;
+function render_header($title, $navLinks = [], $includeChrome = true){
+    global $basePath, $renderMinimalLayout;
     if(session_status() === PHP_SESSION_NONE){ session_start(); }
+    
+    $isLoggedIn = isset($_SESSION['role']);
+    $renderMinimalLayout = !$includeChrome;
     ?>
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title><?php echo e($title); ?></title>
+    <title><?php echo e($title); ?> - AgriSmart</title>
     <link rel="stylesheet" href="<?php echo $basePath; ?>/css/style.css">
     <script src="<?php echo $basePath; ?>/js/main.js" defer></script>
 </head>
 
 <body>
-    <div class="header">
-        <div class="brand"><a style="color:white;text-decoration:none;" href="<?php echo $basePath; ?>">AgriSmart</a>
-        </div>
-        <div class="nav-links">
-            <?php foreach($navLinks as $link): ?>
-            <a style="color:white;" href="<?php echo $link['href']; ?>"><?php echo e($link['label']); ?></a>
-            <?php endforeach; ?>
-            <?php if(isset($_SESSION['role'])): ?>
-            <span class="badge status approved"><?php echo e(ucfirst($_SESSION['role'])); ?></span>
-            <a style="color:white;" href="<?php echo $basePath; ?>/logout.php">Logout</a>
-            <?php else: ?>
-            <a style="color:white;" href="<?php echo $basePath; ?>/login.php">Login</a>
-            <a style="color:white;" href="<?php echo $basePath; ?>/register.php">Register</a>
-            <?php endif; ?>
-        </div>
-    </div>
-    <div class="container">
+    <?php if($renderMinimalLayout): ?>
+    <div class="container" style="max-width:1100px;margin:24px auto;">
         <?php if($title): ?><h2><?php echo e($title); ?></h2><?php endif; ?>
-        <?php
+        <?php elseif($isLoggedIn): ?>
+        <!-- Sidebar Layout for Logged In Users -->
+        <div class="layout-wrapper">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <a href="<?php echo $basePath; ?>/dashboard/<?php echo $_SESSION['role']; ?>/" class="sidebar-brand">
+                        AgriSmart
+                    </a>
+                </div>
+
+                <div class="sidebar-user">
+                    <div class="user-name"><?php echo e($_SESSION['name']); ?></div>
+                    <div class="user-role"><?php echo e(ucfirst($_SESSION['role'])); ?></div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <?php foreach($navLinks as $link): ?>
+                    <a href="<?php echo $link['href']; ?>"><?php echo e($link['label']); ?></a>
+                    <?php endforeach; ?>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="<?php echo $basePath; ?>/logout.php">Logout</a>
+                </div>
+            </aside>
+
+            <div class="main-content">
+                <div class="top-bar">
+                    <h2><?php echo e($title); ?></h2>
+                </div>
+                <div class="container">
+                    <?php else: ?>
+                    <!-- Top Header for Public Pages -->
+                    <div class="header">
+                        <div class="brand">
+                            <a style="color:white;text-decoration:none;" href="<?php echo $basePath; ?>">AgriSmart</a>
+                        </div>
+                        <div class="nav-links">
+                            <a style="color:white;" href="<?php echo $basePath; ?>/login.php">Login</a>
+                            <a style="color:white;" href="<?php echo $basePath; ?>/register.php">Register</a>
+                        </div>
+                    </div>
+                    <div class="container" style="max-width:1100px;margin:24px auto;">
+                        <?php if($title): ?><h2><?php echo e($title); ?></h2><?php endif; ?>
+                        <?php endif; ?>
+                        <?php
 }
 
 function render_footer(){
-    ?>
+    global $renderMinimalLayout;
+
+    if($renderMinimalLayout){
+        ?>
     </div>
+</body>
+
+</html>
+<?php
+        return;
+    }
+
+    if(isset($_SESSION['role'])){
+        ?>
+                </div>
+            </div>
+        </div>
+        <?php } else { ?>
+    </div>
+    <?php } ?>
 </body>
 
 </html>

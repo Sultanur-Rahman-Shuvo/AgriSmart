@@ -19,7 +19,8 @@ while($r = $chartQ->fetch_assoc()){
 
 render_header('Buyer Dashboard', [
     ['label'=>'Browse Crops','href'=>$basePath.'/dashboard/buyer/browse.php'],
-    ['label'=>'Orders','href'=>$basePath.'/dashboard/buyer/orders.php'],
+    ['label'=>'Track Orders','href'=>$basePath.'/dashboard/buyer/track_orders.php'],
+    ['label'=>'My Orders','href'=>$basePath.'/dashboard/buyer/orders.php'],
     ['label'=>'Profile','href'=>$basePath.'/dashboard/buyer/profile.php']
 ]);
 ?>

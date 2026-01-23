@@ -57,11 +57,10 @@ if(isset($_POST['login'])){
     }
 }
 
-render_header('Login');
+render_header('Login', [], false);
 ?>
 
 <div class="card" style="max-width:480px;margin:0 auto;">
-    <h3>Login</h3>
 
     <!-- University Project Demo Credentials -->
     <div class="message"

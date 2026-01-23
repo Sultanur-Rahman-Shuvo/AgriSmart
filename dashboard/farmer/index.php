@@ -12,7 +12,8 @@ render_header('Farmer Dashboard', [
     ['label'=>'Add Field','href'=>$basePath.'/dashboard/farmer/add_field.php'],
     ['label'=>'Add Crop','href'=>$basePath.'/dashboard/farmer/add_crop.php'],
     ['label'=>'Daily Log','href'=>$basePath.'/dashboard/farmer/daily_log.php'],
-    ['label'=>'Sales','href'=>$basePath.'/dashboard/farmer/sales.php'],
+    ['label'=>'Track Orders','href'=>$basePath.'/dashboard/farmer/track_orders.php'],
+    ['label'=>'Sales Stats','href'=>$basePath.'/dashboard/farmer/sales.php'],
     ['label'=>'Chat','href'=>$basePath.'/dashboard/farmer/chat.php'],
     ['label'=>'Guides','href'=>$basePath.'/dashboard/farmer/guides.php'],
     ['label'=>'Profile','href'=>$basePath.'/dashboard/farmer/profile.php']

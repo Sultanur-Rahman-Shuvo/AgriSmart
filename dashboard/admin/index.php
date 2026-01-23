@@ -23,6 +23,7 @@ while($row = $salesQ->fetch_assoc()){
 render_header('Admin Dashboard', [
     ['label'=>'All Users','href'=>$basePath.'/dashboard/admin/all_users.php'],
     ['label'=>'Approvals','href'=>$basePath.'/dashboard/admin/pending_users.php'],
+    ['label'=>'Order Tracking','href'=>$basePath.'/dashboard/admin/manage_orders.php'],
     ['label'=>'Guides','href'=>$basePath.'/dashboard/admin/guides.php'],
     ['label'=>'Reports','href'=>'#report'],
     ['label'=>'Activity Logs','href'=>$basePath.'/dashboard/admin/activity_logs.php'],
@@ -65,20 +66,30 @@ render_header('Admin Dashboard', [
 
 <script>
 // Fetch latest sales data and render chart; allows manual refresh
-window.addEventListener('load', function(){
+window.addEventListener('load', function() {
     var basePath = '<?php echo $basePath; ?>';
-    function updateChart(){
+
+    function updateChart() {
         fetch(basePath + '/api/sales_data.php')
-            .then(function(r){ return r.json(); })
-            .then(function(d){
-                renderBarChart('salesChart', { labels: d.labels, values: d.values });
+            .then(function(r) {
+                return r.json();
             })
-            .catch(function(){ /* ignore */ });
+            .then(function(d) {
+                renderBarChart('salesChart', {
+                    labels: d.labels,
+                    values: d.values
+                });
+            })
+            .catch(function() {
+                /* ignore */
+            });
     }
 
     updateChart();
     var btn = document.getElementById('refreshChart');
-    if(btn){ btn.addEventListener('click', updateChart); }
+    if (btn) {
+        btn.addEventListener('click', updateChart);
+    }
 
     // Optional: auto-refresh every 15s to reflect new orders
     setInterval(updateChart, 15000);
